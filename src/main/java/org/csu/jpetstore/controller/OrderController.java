@@ -5,6 +5,7 @@ import org.csu.jpetstore.domain.Account;
 import org.csu.jpetstore.domain.Order;
 import org.csu.jpetstore.service.OrderService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -12,14 +13,11 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Date;
-import java.util.List;
+import java.util.*;
 
 @Controller
 @RequestMapping("/order")
-@SessionAttributes(names = {"orders","numberOfOrders","orderToShow"})
+@SessionAttributes(names = {"orders","orderToShow"})
 public class OrderController {
     @Autowired
     private OrderService orderService;
@@ -29,44 +27,43 @@ public class OrderController {
         return orderService.getOrder(orderId);
     }
 
+    @PostMapping("/api/param/updateOrderById")
+    @Transactional
+    public void updateOrderById(@RequestParam int orderId,@RequestParam Order order){
+        orderService.updateOrderById(orderId,order);
+    }
+
     @GetMapping("/api/param/getOrders")
+    public List<Order> getOrders(){
+        return orderService.getOrders();
+    }
+
+    @GetMapping("/api/param/getOrdersByUserID")
     public List<Order> getOrdersByUserID(@RequestParam String userID){
         return orderService.getOrdersByUserID(userID);
     }
-    @PostMapping
+
+    @PostMapping("/api/param/updateOrderStatusById")
     @Transactional
-    public void updateOrderById(@PathVariable int ordersID,
+    public void updateOrderStatusById(@PathVariable int ordersID,
                                 @RequestParam String username){
-        orderService.updateOrderById(ordersID,username);
+        orderService.updateOrderStatusById(ordersID,username);
     }
+
+    @PostMapping("/api/param/addOrder")
+    public void addOrder(@PathVariable Order order){
+        orderService.addOrder(order);
+    }
+
+
+
 
     @GetMapping("/view")
     public String viewOrder(Model model){
         //实际上应从数据库获取orders
-        Order order1 = new Order();
-        Order order2 = new Order();
-        Order order3 = new Order();
-        Order order4 = new Order();
-        Order order5 = new Order();
-        Order order6 = new Order();
-        Order order7 = new Order();
-        Order order8 = new Order();
-        List<Order> orders = new ArrayList<>(Arrays.asList(order1, order2, order3,order4,order5,order6,order7,order8));
-        for(int i = 0;i<8;i++){
-            orders.get(i).setOrderId(i+1);
-            orders.get(i).setUsername("wang"+i+1);
-            Date d = new Date();
-            orders.get(i).setOrderDate(d);
-            BigDecimal b = new BigDecimal((i+1)*100);
-            orders.get(i).setTotalPrice(b);
-            orders.get(i).setFinished(false);
-        }
+        List<Order> orders = getOrders();
         model.addAttribute("orders",orders);
 
-        //实际应该通过getLatestOrderId获取
-        int numberOfOrders = 8;
-
-        model.addAttribute("numberOfOrders",numberOfOrders);
         return "order/order";
     }
 
@@ -79,65 +76,22 @@ public class OrderController {
     //查询订单
     @PostMapping("/find")
     public String findOrder(@RequestParam String keyword,Model model){
-        if(Character.isDigit(keyword.charAt(0))){
-            //查orderId,返回order
-        }else{
-            //查username
-        }
+       List<Order> findOrders = getOrdersByUserID(keyword);
 
-        //实际从数据库获取order
-        int orderId = 1;
-        Order orderToShow = new Order();
-        orderToShow.setOrderId(orderId);
-        orderToShow.setCardType("Visa");
-        orderToShow.setCreditCard("1234567890123456");
-        orderToShow.setExprDate("25.3.18");
-        orderToShow.setBillFirstName("John");
-        orderToShow.setBillLastName("Doe");
-        orderToShow.setBillAddr1("123 Main St");
-        orderToShow.setBillAddr2("Apt 456");
-        orderToShow.setBillCity("Anytown");
-        orderToShow.setBillState("CA");
-        orderToShow.setBillZip("12345");
-        orderToShow.setBillCountry("USA");
+       model.addAttribute("orders",findOrders);
 
-        //没有orderToShow则添加进会话,有则修改orderToShow
-        if (!model.containsAttribute("orderToShow")) {
-            model.addAttribute("orderToShow",orderToShow);
-        }else{
-            Order o = (Order) model.getAttribute("orderToShow");
-            o = orderToShow;
-        }
-
-        //前端展示orderToShow详细信息
-        return "order/showOrder";
+       return "order/order";
     }
+
+
 
     //修改订单前
     @GetMapping("/toRevise")
     public  String toReviseOrder(@RequestParam int orderId,Model model){
         //实际上从数据库，根据orderId查找修改前order相关数据
-        Order orderToShow = new Order();
-        orderToShow.setOrderId(orderId);
-        orderToShow.setCardType("Visa");
-        orderToShow.setCreditCard("1234567890123456");
-        orderToShow.setExprDate("25.3.18");
-        orderToShow.setBillFirstName("John");
-        orderToShow.setBillLastName("Doe");
-        orderToShow.setBillAddr1("123 Main St");
-        orderToShow.setBillAddr2("Apt 456");
-        orderToShow.setBillCity("Anytown");
-        orderToShow.setBillState("CA");
-        orderToShow.setBillZip("12345");
-        orderToShow.setBillCountry("USA");
+        Order orderToShow = getOrder(orderId);
 
-        //没有orderToShow则添加进会话,有则修改orderToShow
-        if (!model.containsAttribute("orderToShow")) {
-            model.addAttribute("orderToShow",orderToShow);
-        }else{
-            Order o = (Order) model.getAttribute("orderToShow");
-            o = orderToShow;
-        }
+        model.addAttribute("orderToShow",orderToShow);
 
         //将修改前数据显示在前端
         return "order/toReviseOrder";
@@ -146,9 +100,10 @@ public class OrderController {
     //提交订单修改
     @PostMapping("/revise")
     public String reviseOrder(@RequestParam int orderId,
+                              @RequestParam String userId,
+                              @RequestParam BigDecimal totalPrice,
                               @RequestParam String cardType,
                               @RequestParam String cardNumber,
-                              @RequestParam String expiryDate,
                               @RequestParam String billFirstName,
                               @RequestParam String billLastName,
                               @RequestParam String billAddr1,
@@ -158,50 +113,36 @@ public class OrderController {
                               @RequestParam String billZip,
                               @RequestParam String billCountry,
                               Model model){
-        //根据orderId查找待修改order
-
+        //修改订单
+        Order order = getOrder(orderId);
+        order.setOrderId(orderId);
+        order.setUserId(userId);
+        order.setTotalPrice(totalPrice);
+        order.setCardType(cardType);
+        order.setCreditCard(cardNumber);
+        order.setBillFirstName(billFirstName);
+        order.setBillLastName(billLastName);
+        order.setBillAddr1(billAddr1);
+        order.setBillAddr2(billAddr2);
+        order.setBillCity(billCity);
+        order.setBillState(billState);
+        order.setBillZip(billZip);
+        order.setBillCountry(billCountry);
+        updateOrderById(orderId,order);
 
 
 
         //完成修改后,传到会话的orderToShow
-        ArrayList<Order> orders = (ArrayList<Order>) model.getAttribute("orders");
-        if(orders == null){
-            Order order1 = new Order();
-            Order order2 = new Order();
-            Order order3 = new Order();
-            Order order4 = new Order();
-            Order order5 = new Order();
-            Order order6 = new Order();
-            Order order7 = new Order();
-            Order order8 = new Order();
-            orders = new ArrayList<>(Arrays.asList(order1, order2, order3,order4,order5,order6,order7,order8));
-            for(int i = 0;i<8;i++){
-                orders.get(i).setOrderId(i+1);
-                orders.get(i).setUsername("wang"+i+1);
-                Date d = new Date();
-                orders.get(i).setOrderDate(d);
-                BigDecimal b = new BigDecimal((i+1)*100);
-                orders.get(i).setTotalPrice(b);
-                orders.get(i).setFinished(false);
-            }
+        List<Order> orders = (List<Order>) model.getAttribute("orders");
+        if (orders == null){
+            orders = getOrders();
         }
-        for(int i = 0;i < 8;i++){
-            if(orders.get(i).getOrderId() == orderId){
-                orders.get(i).setOrderId(orderId);
-                orders.get(i).setOrderId(orderId);
-                orders.get(i).setCardType(cardType);
-                orders.get(i).setCreditCard(cardNumber);
-                orders.get(i).setExprDate(expiryDate);
-                orders.get(i).setBillFirstName(billFirstName);
-                orders.get(i).setBillLastName(billLastName);
-                orders.get(i).setBillAddr1(billAddr1);
-                orders.get(i).setBillAddr2(billAddr2);
-                orders.get(i).setBillCity(billCity);
-                orders.get(i).setBillState(billState);
-                orders.get(i).setBillZip(billZip);
-                orders.get(i).setBillCountry(billCountry);
-            }
+        int i = 0;
+        while(orders.get(i).getOrderId() != orderId){
+            i++;
         }
+        orders.set(i,order);
+        model.addAttribute("orders",orders);
 
         //修改完成跳回主页
         return "order/order";
@@ -217,10 +158,8 @@ public class OrderController {
     @PostMapping("/add")
     public String addOrder(@RequestParam String username,
                            @RequestParam BigDecimal totalPrice,
-                           @RequestParam boolean isFinished,
                            @RequestParam String cardType,
                            @RequestParam String cardNumber,
-                           @RequestParam String expiryDate,
                            @RequestParam String billFirstName,
                            @RequestParam String billLastName,
                            @RequestParam String billAddr1,
@@ -231,41 +170,17 @@ public class OrderController {
                            @RequestParam String billCountry,
                            Model model){
         //数据库插入
-
-
-
-        // 修改会话的orders
-        ArrayList<Order> orders = (ArrayList<Order>) model.getAttribute("orders");
-        if(orders == null){
-            Order order1 = new Order();
-            Order order2 = new Order();
-            Order order3 = new Order();
-            Order order4 = new Order();
-            Order order5 = new Order();
-            Order order6 = new Order();
-            Order order7 = new Order();
-            Order order8 = new Order();
-            orders = new ArrayList<>(Arrays.asList(order1, order2, order3,order4,order5,order6,order7,order8));
-            for(int i = 0;i<8;i++){
-                orders.get(i).setOrderId(i+1);
-                orders.get(i).setUsername("wang"+i+1);
-                Date d = new Date();
-                orders.get(i).setOrderDate(d);
-                BigDecimal b = new BigDecimal((i+1)*100);
-                orders.get(i).setTotalPrice(b);
-                orders.get(i).setFinished(false);
-            }
+        List<Order> orders = (List<Order>) model.getAttribute("orders");
+        if (orders == null){
+            orders = getOrders();
         }
         Order order = new Order();
-        order.setOrderId(9);
-        order.setUsername(username);
-        Date d = new Date();
-        order.setOrderDate(d);
+        order.setOrderId(orders.size()+1);
+        order.setUserId(username);
+        order.setOrderDate(new Date());
         order.setTotalPrice(totalPrice);
-        order.setFinished(isFinished);
         order.setCardType(cardType);
         order.setCreditCard(cardNumber);
-        order.setExprDate(expiryDate);
         order.setBillFirstName(billFirstName);
         order.setBillLastName(billLastName);
         order.setBillAddr1(billAddr1);
@@ -274,10 +189,51 @@ public class OrderController {
         order.setBillState(billState);
         order.setBillZip(billZip);
         order.setBillCountry(billCountry);
+
+        order.setShipAddr1("0");
+        order.setShipAddr2("0");
+        order.setShipCity("0");
+        order.setShipState("0");
+        order.setShipZip("0");
+        order.setShipCountry("0");
+        order.setCourier("0");
+        order.setExprDate("0");
+        order.setFinished(false);
+        order.setLocale("0");
+        order.setShipToFirstName("0");
+        order.setShipToLastName("0");
+
+        addOrder(order);
+
+
+
+        // 修改会话的orders
         orders.add(order);
+        model.addAttribute("orders",orders);
 
         //返回主界面
         return "order/order";
+    }
+
+    //发货
+    @GetMapping("/complete")
+    public ResponseEntity<Map<String, Object>> completeOrder(
+            @RequestParam int orderId,
+            @RequestParam String username) {
+
+        Map<String, Object> response = new HashMap<>();
+        try {
+            // 实际业务逻辑（示例）
+            updateOrderStatusById(orderId, username);
+
+            response.put("status", "success");
+            response.put("message", "发货成功");
+            return ResponseEntity.ok(response);
+        } catch (Exception e) {
+            response.put("status", "error");
+            response.put("message", "发货失败: " + e.getMessage());
+            return ResponseEntity.status(500).body(response);
+        }
     }
 
 }

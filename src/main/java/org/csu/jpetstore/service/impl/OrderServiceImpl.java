@@ -25,15 +25,30 @@ public class OrderServiceImpl implements OrderService {
 
     @Override
     @Transactional
-    public void updateOrderById(int ordersID, String username) {
+    public void updateOrderStatusById(int ordersID, String username) {
         Order select = orderMapper.getOrder(ordersID);
         if(select==null){
             throw new IllegalStateException("OrderId不存在");
         }
         if (username!=null && !username.isEmpty()
-                &&Objects.equals(username,select.getUsername())){
-            orderMapper.updateOrderS(ordersID);
+                &&Objects.equals(username,select.getUserId())){
+            orderMapper.updateOrderStatusById(ordersID);
         }
+    }
+
+    @Override
+    public List<Order> getOrders() {
+        return orderMapper.getOrderS();
+    }
+
+    @Override
+    public void updateOrderById(int ordersID, Order order) {
+        orderMapper.updateOrderById(ordersID,order);
+    }
+
+    @Override
+    public void addOrder(Order order) {
+        orderMapper.addOrder(order);
     }
 
 }

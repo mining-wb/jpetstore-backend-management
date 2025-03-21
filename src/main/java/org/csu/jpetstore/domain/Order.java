@@ -25,15 +25,15 @@ public class Order {
     private String cardType;
     private String locale;
     private Date orderDate;
-    private String username;
+    private String userId;
     private String billAddr1;
     private String billAddr2;
     private String billCity;
     private String billState;
     private String billZip;
     private String billCountry;
-    private String billFirstName;
-    private String billLastName;
+    private String billToFirstName;
+    private String billToLastName;
     private boolean isFinished;
 
     public boolean isFinished() {
@@ -191,12 +191,12 @@ public class Order {
         this.orderDate = orderDate;
     }
 
-    public String getUsername() {
-        return username;
+    public String getUserId() {
+        return userId;
     }
 
-    public void setUsername(String username) {
-        this.username = username;
+    public void setUserId(String userId) {
+        this.userId = userId;
     }
 
     public String getBillAddr1() {
@@ -248,18 +248,18 @@ public class Order {
     }
 
     public String getBillFirstName() {
-        return billFirstName;
+        return billToFirstName;
     }
 
     public void setBillFirstName(String billFirstName) {
-        this.billFirstName = billFirstName;
+        this.billToFirstName = billFirstName;
     }
 
     public String getBillLastName() {
-        return billLastName;
+        return billToLastName;
     }
 
     public void setBillLastName(String billLastName) {
-        this.billLastName = billLastName;
+        this.billToLastName = billLastName;
     }
 }

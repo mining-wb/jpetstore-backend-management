@@ -14,5 +14,11 @@ public interface OrderService {
 
     Order getOrder(int orderId);
 
-    void updateOrderById(int ordersID, String username);
+    void updateOrderStatusById(int ordersID, String username);
+
+    List<Order> getOrders();
+
+    void updateOrderById(int ordersID,Order order);
+
+    void addOrder(Order order);
 }
