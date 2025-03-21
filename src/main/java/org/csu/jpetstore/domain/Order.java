@@ -1,12 +1,14 @@
 package org.csu.jpetstore.domain;
 
+import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 
 import java.math.BigDecimal;
 import java.util.Date;
-@TableName(value = "order")
 
+@TableName(value = "order")
 public class Order {
+    @TableId(value = "order_id")
     private int orderId;
     private String shipAddr1;
     private String shipAddr2;
