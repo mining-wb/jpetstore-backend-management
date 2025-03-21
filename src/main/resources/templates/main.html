@@ -1,167 +1,47 @@
 <!DOCTYPE html>
 <html lang="zh">
-<!-- Head 开始 -->
-
 <head>
 	<meta charset="utf-8">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
-	<!-- 告诉浏览器对屏幕宽度做出响应 -->
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>首页</title>
-	<!-- 主要样式表开始 -->
-	<link href="/assets/css/main.css" rel="stylesheet">
-	<!-- favicon图标 -->
-	<link type="image/png" rel="shortcut icon" href="/assets/images/favicon.png">
 </head>
-<!-- Head 结束 -->
-
-<body>
+<body style="margin: 0; padding: 0; display: flex; justify-content: center; align-items: center; height: 100vh; background-image: url('/assets/images/boxed-bg.jpg'); background-size: cover; background-position: center;">
 <!-- 预加载部分开始 -->
 <div id="preloader">
 	<div id="status"></div>
 </div>
 <!-- 预加载部分结束 -->
-<div class="boxed-layout">
-	<!-- 页眉部分开始 -->
-	<header class="top-header theme-bg">
-		<div class="container">
-			<div class="row">
-				<div class="col-lg-5">
-					<div class="jama-logo">
-						<a href="#" class=""><img src="/assets/images/logo-topbar.gif" class="img-responsive"
-												  alt=""></a>
-					</div>
-				</div>
-				<div class="col-lg-7 align-self-center">
-					<div class="jama-info d-inline-flex">
-						<ul>
-							<li class="border-right"><i class="fa fa-phone me-1"></i> 15348361234</li>
-							<li><i class="fa fa-envelope me-1"></i>1192878959@qq.com</li>
-						</ul>
-					</div>
-					<div class="jama-social d-inline-flex">
-						<ul>
-							<li><a href="#" class="border-round"><i class="fa-brands fa-facebook"></i></a></li>
-							<li><a href="#" class="border-round"><i class="fa-brands fa-x-twitter"></i></a></li>
-							<li><a href="#" class="border-round"><i class="fa-brands fa-instagram"></i></a></li>
-							<li><a href="#" class="border-round"><i class="fa-brands fa-linkedin-in"></i></a></li>
-						</ul>
-					</div>
-				</div>
-			</div>
-		</div>
-	</header>
-	<!-- /#header 部分结束 -->
-
-	<!-- 导航部分 -->
-	<div class="navigation">
-		<div class="container">
-			<div class="row">
-				<div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
-					<nav class="navbar navbar-expand-md navbar-dark">
-						<div class="navbar-header">
-							<button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-									data-bs-target="#collapsibleNavbar">
-								<span class="fa fa-navicon"></span>
-							</button>
-						</div>
-						<div class="justify-content-center collapse navbar-collapse" id="collapsibleNavbar">
-							<ul class="navbar-nav">
-								<li class="nav-item dropdown"><a class="nav-link dropdown-toggle active"
-																 href=" " id="navbarDropdown2" role="button"
-																 data-bs-toggle="dropdown" aria-haspopup="true"
-																 aria-expanded="false">下拉框（可附链接）</a>
-									<div class="dropdown-menu" aria-labelledby="navbarDropdown2">
-										<a class="dropdown-item" href="    ">下拉框元素1</a>
-										<a class="dropdown-item" href="    ">下拉框元素2</a>
-									</div>
-								</li>
-								<li class="nav-item"><a class="nav-link" href="/cart/view">商品</a></li>
-								<li class="nav-item"><a class="nav-link" href="/account/view">用户</a></li>
-								<li class="nav-item"><a class="nav-link" href="/order/view">订单</a></li>
-							</ul>
-						</div>
-					</nav>
-				</div>
-			</div>
-		</div>
+<div style="position: relative; width: 100%; height: 100%;">
+	<div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); display: flex; justify-content: center; gap: 60px;">
+		<a href="/cart/view" style="background-color: rgba(255, 255, 255, 0.2); padding: 60px 120px; border-radius: 15px; transition: all 0.3s ease; text-align: center; color: white; text-decoration: none; font-weight: bold; font-size: 36px;">
+			商品
+		</a>
+		<a href="/account/view" style="background-color: rgba(255, 255, 255, 0.2); padding: 60px 120px; border-radius: 15px; transition: all 0.3s ease; text-align: center; color: white; text-decoration: none; font-weight: bold; font-size: 36px;">
+			用户
+		</a>
+		<a href="/order/view" style="background-color: rgba(255, 255, 255, 0.2); padding: 60px 120px; border-radius: 15px; transition: all 0.3s ease; text-align: center; color: white; text-decoration: none; font-weight: bold; font-size: 36px;">
+			订单
+		</a>
 	</div>
-	<!-- /#导航部分结束 -->
-
-	<!-- 页脚部分开始 -->
-	<footer class="footer">
-		<div class="footer-top">
-			<div class="container">
-				<div class="row">
-					<div class="col-md-3 col-sm-6 col-xs-12 mb-3">
-						<a href="#"><img src="/assets/images/logo-topbar.gif" class="img-fluid" alt="logo"></a>
-						<p class="footer-info">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin
-							viverra at leo ac euismod.
-							Integer non felis eget erat hendrerit laoreet.</p>
-					</div>
-					<div class="col-md-3 col-sm-6 col-xs-12 mb-3">
-						<h6 class="head footer-head">标签（可附链接）</h6>
-						<ul class="tags">
-							<li><a href="#">标签1</a></li>
-							<li><a href="#">标签2</a></li>
-							<li><a href="#">标签3</a></li>
-							<li><a href="#">标签4</a></li>
-							<li><a href="#">标签5</a></li>
-							<li><a href="#">标签6</a></li>
-							<li><a href="#">标签7</a></li>
-							<li><a href="#">标签8</a></li>
-							<li><a href="#">标签9</a></li>
-							<li><a href="#">标签10</a></li>
-						</ul>
-					</div>
-					<div class="col-md-3 col-sm-6 col-xs-12 mb-3">
-						<h6 class="head footer-head">详细信息</h6>
-						<p class="footer-info"><b>地址</b>: 文本 <br>文本<br><br>
-							<b>电话</b>: 15348361234<br>
-							<b>邮箱</b>: 1192878959@qq.com
-						</p>
-					</div>
-					<div class="col-md-3 col-sm-6 col-xs-12 mb-3">
-						<h6 class="head footer-head">分类（可附链接）</h6>
-						<ul class="cate">
-							<li><a href=" ">元素1</a></li>
-							<li><a href=" ">元素2</a></li>
-							<li><a href=" ">元素3</a></li>
-							<li><a href=" ">元素4</a></li>
-							<li><a href=" ">元素5</a></li>
-							<li><a href=" ">元素6</a></li>
-							<li><a href=" ">元素7</a></li>
-						</ul>
-					</div>
-				</div>
-			</div>
-		</div>
-		<div class="footer-bottom">
-			<div class="container">
-				<div class="row">
-					<div class="col-md-12 col-sm-12 col-xs-12 text-center">
-						<p class="footer-copy"><i class="fa fa-copyright fs-6"></i> JPetStore <a target="_blank" class="text-reset">后台管理</a></p>
-					</div>
-				</div>
-			</div>
-		</div>
-		<p id="back-top" class="back-to-top" style="display: block;"><a href="#top"><i
-				class="fa fa-angle-up "></i></a></p>
-	</footer>
-	<!-- 页脚部分结束 -->
 </div>
 
-<!-- jQuery (Bootstrap的JavaScript插件必需) -->
 <script src="/assets/js/jquery-3.4.1.min.js"></script>
-<!-- Bootstrap js文件 -->
 <script src="/assets/js/bootstrap.bundle.min.js"></script>
-<!-- swiper文件 -->
 <script src="/assets/js/swiper.min.js"></script>
-<!-- 作品展示js文件 -->
 <script src="/assets/js/jquery.mixitup.min.js"></script>
-<!-- 站点主js文件 -->
 <script src="/assets/js/main.js"></script>
-
+<script>
+	document.querySelectorAll('a').forEach(link => {
+		link.addEventListener('mouseenter', () => {
+			link.style.backgroundColor = 'rgba(255, 255, 255, 0.3)';
+			link.style.transform = 'translateY(-3px)';
+		});
+		link.addEventListener('mouseleave', () => {
+			link.style.backgroundColor = 'rgba(255, 255, 255, 0.2)';
+			link.style.transform = 'translateY(0)';
+		});
+	});
+</script>
 </body>
-
 </html>
