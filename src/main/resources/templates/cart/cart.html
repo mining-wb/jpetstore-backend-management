@@ -10,6 +10,7 @@
   <title>商品</title>
   <!-- 主要样式表开始 -->
   <link href="/assets/css/main.css" rel="stylesheet">
+  <link href="/css/viewOrder.css" rel="stylesheet">
   <!-- favicon图标 -->
   <link type="image/png" rel="shortcut icon" href="/assets/images/favicon.png">
 </head>
@@ -68,17 +69,17 @@
             <div class="justify-content-center collapse navbar-collapse" id="collapsibleNavbar">
               <ul class="navbar-nav">
                 <li class="nav-item dropdown"><a class="nav-link dropdown-toggle active"
-                                                 href=" " id="navbarDropdown2" role="button"
+                                                 id="navbarDropdown2" role="button"
                                                  data-bs-toggle="dropdown" aria-haspopup="true"
                                                  aria-expanded="false">下拉框（可附链接）</a>
                   <div class="dropdown-menu" aria-labelledby="navbarDropdown2">
-                    <a class="dropdown-item" href="    ">下拉框元素1</a>
-                    <a class="dropdown-item" href="    ">下拉框元素2</a>
+                    <a class="dropdown-item">下拉框元素1</a>
+                    <a class="dropdown-item">下拉框元素2</a>
                   </div>
                 </li>
                 <li class="nav-item"><a class="nav-link" href="/main/view">首页</a></li>
-                <li class="nav-item"><a class="nav-link" href="/account/view">用户</a></li>
                 <li class="nav-item"><a class="nav-link" href="/order/view">订单</a></li>
+                <li class="nav-item"><a class="nav-link" href="/account/view">用户</a></li>
               </ul>
             </div>
           </nav>
@@ -88,67 +89,44 @@
   </div>
   <!-- /#导航部分结束 -->
 
-  <!-- 页脚部分开始 -->
-  <footer class="footer">
-    <div class="footer-top">
-      <div class="container">
-        <div class="row">
-          <div class="col-md-3 col-sm-6 col-xs-12 mb-3">
-            <a href="#"><img src="/assets/images/logo-topbar.gif" class="img-fluid" alt="logo"></a>
-            <p class="footer-info">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin
-              viverra at leo ac euismod.
-              Integer non felis eget erat hendrerit laoreet.</p>
-          </div>
-          <div class="col-md-3 col-sm-6 col-xs-12 mb-3">
-            <h6 class="head footer-head">标签（可附链接）</h6>
-            <ul class="tags">
-              <li><a href="#">标签1</a></li>
-              <li><a href="#">标签2</a></li>
-              <li><a href="#">标签3</a></li>
-              <li><a href="#">标签4</a></li>
-              <li><a href="#">标签5</a></li>
-              <li><a href="#">标签6</a></li>
-              <li><a href="#">标签7</a></li>
-              <li><a href="#">标签8</a></li>
-              <li><a href="#">标签9</a></li>
-              <li><a href="#">标签10</a></li>
-            </ul>
-          </div>
-          <div class="col-md-3 col-sm-6 col-xs-12 mb-3">
-            <h6 class="head footer-head">详细信息</h6>
-            <p class="footer-info"><b>地址</b>: 文本 <br>文本<br><br>
-              <b>电话</b>: 15348361234<br>
-              <b>邮箱</b>: 1192878959@qq.com
-            </p>
-          </div>
-          <div class="col-md-3 col-sm-6 col-xs-12 mb-3">
-            <h6 class="head footer-head">分类（可附链接）</h6>
-            <ul class="cate">
-              <li><a href=" ">元素1</a></li>
-              <li><a href=" ">元素2</a></li>
-              <li><a href=" ">元素3</a></li>
-              <li><a href=" ">元素4</a></li>
-              <li><a href=" ">元素5</a></li>
-              <li><a href=" ">元素6</a></li>
-              <li><a href=" ">元素7</a></li>
-            </ul>
-          </div>
-        </div>
-      </div>
+  <!--主体开始-->
+  <div>
+    <div>
+      <h2><b>商品</b></h2>
+      <form action="cart/revise" method="post">
+        <table class="shopping-cart-table">
+          <tr>
+            <th>Catergory ID</th>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Price</th>
+            <th>Status</th>
+            <th>&nbsp;</th>
+          </tr>
+
+          <tr th:if="${session.categories == null || session.categories.isEmpty()}">
+            <td colspan="5" class="empty-cart">Your Category is empty.</td>
+          </tr>
+
+          <tr th:each="category : ${session.categories}" th:id="'orderCol_' + ${category.cartId}">
+            <td class="order-id" th:text="${category.cartId}"></td>
+            <td th:text="${category.Name}"></td>
+            <td th:text="${category.Description}"></td>
+            <td class="price" th:text="${category.Price}"></td>
+            <td class="status" th:text="${category.Status}"></td>
+          </tr>
+
+          <tr class="action-buttons">
+            <td colspan="4">
+              <a th:if="${session.categories != null && !session.categories.isEmpty()}" href="input">查询</a>
+            </td>
+          </tr>
+        </table>
+      </form>
     </div>
-    <div class="footer-bottom">
-      <div class="container">
-        <div class="row">
-          <div class="col-md-12 col-sm-12 col-xs-12 text-center">
-            <p class="footer-copy"><i class="fa fa-copyright fs-6"></i> JPetStore <a target="_blank" class="text-reset">后台管理</a></p>
-          </div>
-        </div>
-      </div>
-    </div>
-    <p id="back-top" class="back-to-top" style="display: block;"><a href="#top"><i
-            class="fa fa-angle-up "></i></a></p>
-  </footer>
-  <!-- 页脚部分结束 -->
+    <div id="Separator">&nbsp;</div>
+  </div>
+  <!--主体结束-->
 </div>
 
 <!-- jQuery (Bootstrap的JavaScript插件必需) -->

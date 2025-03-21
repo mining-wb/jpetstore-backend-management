@@ -22,7 +22,7 @@ public class CatalogService {
     private ItemMapper itemMapper;
 
     public Category getCategory(String categoryId) {
-        return categoryMapper.getCategory(categoryId);
+        return categoryMapper.findCategoryList(categoryId);
     }
 
     public List<Category> getCategoryList() {
@@ -43,3 +43,4 @@ public class CatalogService {
         return itemMapper.getItem(itemId);
     }
 }
+

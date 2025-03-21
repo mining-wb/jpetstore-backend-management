@@ -11,4 +11,6 @@ public interface CategoryMapper {
     List<Category> getCategoryList();
     //取得category
     Category getCategory(String categoryId);
+
+    Category findCategoryList(String categoryId);
 }
