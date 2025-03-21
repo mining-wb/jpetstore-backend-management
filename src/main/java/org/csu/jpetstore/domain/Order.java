@@ -1,7 +1,10 @@
 package org.csu.jpetstore.domain;
 
+import com.baomidou.mybatisplus.annotation.TableName;
+
 import java.math.BigDecimal;
 import java.util.Date;
+@TableName(value = "order")
 
 public class Order {
     private int orderId;
