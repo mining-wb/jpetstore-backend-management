@@ -116,4 +116,20 @@ public class CartController {
         model.addAttribute("msg",msg);
         return "cart/input";
     }
+
+    //查看所有大类
+    @GetMapping("/allProducts")
+    public String getAllProducts(Model model){
+        List<Product> products = getProductList();
+        model.addAttribute("productList",products);
+        return "catalog/category";
+    }
+
+    //查看所有小类
+    @GetMapping("/allItems")
+    public String getAllItems(Model model){
+        List<Item> items = getItemList();
+        model.addAttribute("itemList",items);
+        return "catalog/product";
+    }
 }

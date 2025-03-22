@@ -83,6 +83,8 @@ public class CatalogController {
         return "catalog/product";
     }
 
+
+
 //    @GetMapping("/completeSearch")
 //    public void searchProducts(HttpServletResponse resp, String keyword, Model model) throws IOException {
 //        System.out.println(keyword);
