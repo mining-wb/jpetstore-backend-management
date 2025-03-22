@@ -13,8 +13,7 @@ import java.util.*;
 
 @Controller
 @RequestMapping("/cart")
-
-@SessionAttributes(names= {"categories","numberOfCategories"})
+@SessionAttributes(names= {"categories","category"})
 public class CartController {
 
     @Autowired
@@ -23,34 +22,98 @@ public class CartController {
     @Autowired
     private CatalogService catalogService;
 
+    @RequestMapping("/getCategories")
+    public List<Category> getCategoryList(){
+        return catalogService.getCategoryList();
+    }
+
+    @RequestMapping("/getProducts")
+    public List<Product> getProductList(){
+        List<Product> products = new ArrayList<>();
+        for(int i = 0;i < getCategoryList().size();i++){
+            String categoryId = getCategoryList().get(i).getCategoryId();
+            products.addAll(catalogService.getProductListByCategory(categoryId));
+        }
+        return products;
+    }
+
+    @RequestMapping("/getItems")
+    public List<Item> getItemList(){
+        List<Item> items = new ArrayList<>();
+        for(int i = 0;i < getProductList().size();i++){
+            String productId = getProductList().get(i).getProductId();
+            items.addAll(catalogService.getItemListByProduct(productId));
+        }
+        return items;
+    }
+
+    @GetMapping("/suggestions")
+    @ResponseBody
+    public List<String> getUsernameSuggestions(@RequestParam String query) {
+        List<Category> categories = getCategoryList();
+        List<Product> products = getProductList();
+        List<Item> items = getItemList();
+        Set<String> suggestions = new HashSet<>();
+
+        for (Category category : categories) {
+            if (category.getName().toLowerCase().contains(query.toLowerCase())) {
+                suggestions.add(category.getName());
+            }
+        }
+        for (Product product : products) {
+            if (product.getName().toLowerCase().contains(query.toLowerCase())) {
+                suggestions.add(product.getName());
+            }
+        }
+        for (Item item : items) {
+            if (item.getItemId().toLowerCase().contains(query.toLowerCase())) {
+                suggestions.add(item.getItemId());
+            }
+        }
+
+        return new ArrayList<>(suggestions);
+    }
+
     // 查看购物车
     @GetMapping("/view")
     public String viewCat(Model model){
 
         List<Category> categories = catalogService.getCategoryList();
         model.addAttribute("categories",categories);
-        int numberOfCategories = 8;
-        model.addAttribute("numberOfCategories",numberOfCategories);
         return "cart/cart";
     }
-    @PostMapping("/find/{categoryId}")
-    public String getCategory(@PathVariable String categoryId,Model model) {
-        System.out.println("qwq");
-        Category category = catalogService.getCategory(categoryId);
-        model.addAttribute("category", category);
-        return "cart/find"; // 返回 Thymeleaf 模板名称
+    @PostMapping("/find")
+    public String getCategory(@RequestParam String keyword,Model model) {
+        List<Category> categories = getCategoryList();
+        List<Product> products = getProductList();
+        List<Item> items = getItemList();
+
+        //关键词为总类名
+        for(int i =0;i < categories.size();i++){
+            String str = categories.get(i).getCategoryId();
+            if(Objects.equals(str.toLowerCase(), keyword.toLowerCase())) return "redirect:/catalog/category?categoryId="+str;
+        }
+
+        // 关键词为大类名
+        for (int i = 0; i < products.size(); i++) {
+            String str = products.get(i).getProductId();
+            if (Objects.equals(str.toLowerCase(), keyword.toLowerCase())) return "redirect:/catalog/product?productId=" + str;
+        }
+
+        // 关键词为小类名
+        for (int i = 0; i < items.size(); i++) {
+            String str = items.get(i).getItemId();
+            if (Objects.equals(str.toLowerCase(), keyword.toLowerCase())) return "redirect:/catalog/item?itemId=" + str;
+        }
+
+        String msg = "no find";
+        return "redirect:/cart/input?msg="+msg;
     }
 
     //修改订单
     @GetMapping("/input")
-
-    public String reviseOrder(){
-        return "cart/Input";
-    }
-
-    //增加订单
-    @PostMapping("/add")
-    public String addOrder(){
-        return "cart/cart";
+    public String reviseOrder(@RequestParam String msg,Model model){
+        model.addAttribute("msg",msg);
+        return "cart/input";
     }
 }

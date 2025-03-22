@@ -7,7 +7,9 @@ import org.csu.jpetstore.persistence.CategoryMapper;
 import org.csu.jpetstore.persistence.ItemMapper;
 import org.csu.jpetstore.persistence.ProductMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 import java.util.List;
 import java.util.Map;
@@ -22,7 +24,7 @@ public class CatalogService {
     private ItemMapper itemMapper;
 
     public Category getCategory(String categoryId) {
-        return categoryMapper.findCategoryList(categoryId);
+        return categoryMapper.getCategory(categoryId);
     }
 
     public List<Category> getCategoryList() {

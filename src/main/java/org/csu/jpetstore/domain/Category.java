@@ -2,56 +2,40 @@ package org.csu.jpetstore.domain;
 
 public class Category {
     // 这三个变量对应数据库的表头名字
-    private String cartId;
-    private String Name;
-    private String Description;
-    private double Price;
-
-    public String getCartId() {
-        return cartId;
-    }
-
-    private String Status;
-
-    private int price;
-
+    private String categoryId;
+    private String name;
+    private String description;
+    private double price;
 
     public String getCategoryId() {
-        return cartId;
+        return categoryId;
     }
 
     public void setCategoryId(String categoryId) {
-        this.cartId = categoryId;
+        this.categoryId = categoryId;
     }
 
     public String getName() {
-        return Name;
+        return name;
     }
 
     public void setName(String name) {
-        this.Name = name;
+        this.name = name;
     }
 
     public String getDescription() {
-        return Description;
+        return description;
     }
 
     public void setDescription(String description) {
-        this.Description = description;
+        this.description = description;
     }
 
-    public String getStatus() {
-        return Status;
-    }
-
-    public void setStatus(String Status) {
-        this.Status = Status;
-    }
-    public int getPrice() {
+    public double getPrice() {
         return price;
     }
 
-    public void setPrice(Integer Price) {
-        this.price = Price;
+    public void setPrice(double price) {
+        this.price = price;
     }
 }

@@ -7,7 +7,6 @@
         SELECT
             CATID AS categoryId
                 ,NAME, DESCN AS description,
-            STATUS AS status,
             PRICE AS price
         from CATEGORY
         WHERE CATID=#{categoryId}
@@ -17,7 +16,6 @@
             CATID AS categoryId,
             NAME,
             DESCN AS description,
-            STATUS AS status,
             PRICE AS price
         FROM CATEGORY
     </select>
@@ -26,7 +24,6 @@
             CATID AS categoryId,
             NAME,
             DESCN AS description,
-            STATUS AS status,
             PRICE AS price
         FROM CATEGORY
         WHERE CATID=categoryId
