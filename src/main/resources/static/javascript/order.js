@@ -1,43 +1,47 @@
-$(document).ready(function() {
-    // 使用事件委托处理动态内容
+// 等待文档加载完成
+jQuery(function($) {
+    // 使用事件委托来处理按钮点击
     $(document).on('click', '.completeButton', function(e) {
-        e.preventDefault(); // 阻止默认跳转行为
+        // 如果按钮是禁用状态，阻止点击事件
+        if ($(this).hasClass('disabled')) {
+            e.preventDefault();
+            return;
+        }
 
-        // 从href解析参数
-        const url = new URL(this.href);
-        const orderId = url.searchParams.get('orderId');
-        const username = url.searchParams.get('username');
+        e.preventDefault();
+        const button = $(this);
+        
+        // 从href属性中获取参数
+        const href = button.attr('href');
 
-        // 发送异步请求
+        // 发送发货请求
         $.ajax({
-            url: this.href,
-            type: 'GET',
+            url: href,
+            method: 'GET',
             success: function(response) {
                 if (response.status === 'success') {
-                    // 更新订单行
-                    const orderRow = $(`#orderCol_${orderId}`);
-
-                    // 更新状态显示
-                    orderRow.find('td:eq(4)').html(`
-                        <p style="display: inline-block; 
-                                background-color: #4CAF50; 
-                                color: white; 
-                                padding: 4px 8px; 
-                                border-radius: 4px; 
-                                vertical-align: middle;">
-                            已完成
-                        </p>
-                    `);
-
-                    // 更新操作列
-                    orderRow.find('td:last').html('已发货');
+                    // 更新按钮状态为禁用
+                    button.removeClass('active').addClass('disabled');
+                    button.css({
+                        'background-color': '#cccccc',
+                        'cursor': 'not-allowed',
+                        'pointer-events': 'none'
+                    });
+                    
+                    // 更新订单状态显示为已完成
+                    const orderRow = button.closest('tr');
+                    const statusCell = orderRow.find('td:nth-child(5)');
+                    statusCell.html('<p style="display: inline-block; background-color: #4CAF50; color: white; padding: 4px 8px; border-radius: 4px; vertical-align: middle;">已完成</p>');
+                    
+                    // 显示成功消息
+                    alert('发货成功！');
                 } else {
-                    alert(response.message);
+                    alert('发货失败：' + response.message);
                 }
             },
-            error: function(xhr) {
-                console.error('发货失败:', xhr.responseText);
-                alert('操作失败，请检查控制台');
+            error: function(xhr, status, error) {
+                console.error('发货请求失败:', error);
+                alert('发货请求失败，请稍后重试');
             }
         });
     });

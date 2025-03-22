@@ -111,21 +111,25 @@
             <td>
               <a th:href="'/order/toRevise?orderId=' + ${order.orderId}"
                  class="details-link"
-                 th:id="'reviseButton' + ${order.orderId}">详情</a>
+                 th:id="'reviseButton' + ${order.orderId}">
+                查看详情
+              </a>
             </td>
             <td>
-              <a th:href="@{'/order/complete?orderId=' + ${order.orderId} + '&username=' + ${order.userId}}"
+              <span th:if="${order.isFinished}" style="display: inline-block; background-color: #cccccc; color: white; padding: 4px 8px; border-radius: 4px; vertical-align: middle; cursor: not-allowed;">发货</span>
+              <a th:if="${!order.isFinished}" th:href="@{'/order/complete?orderId=' + ${order.orderId} + '&username=' + ${order.userId}}"
                  class="completeButton"
-                 style="display: inline-block; background-color: green; color: white; padding: 4px 8px; border-radius: 4px; text-decoration: none;">
+                 th:classappend="${order.isFinished} ? 'disabled' : 'active'"
+                 th:style="${order.isFinished} ? 'background-color: #cccccc; cursor: not-allowed; pointer-events: none;' : 'background-color: #4CAF50; color: white; padding: 4px 8px; border-radius: 4px; text-decoration: none;'">
                 发货
               </a>
             </td>
           </tr>
 
           <tr class="action-buttons">
-            <td colspan="4">
-              <a href="/order/toAdd">增加</a>
-              <a href="/order/toFind">查询</a>
+            <td colspan="7">
+              <a href="/order/toAdd" class="action-button">添加订单</a>
+              <a href="/order/toFind" class="action-button">搜索订单</a>
             </td>
           </tr>
         </table>
@@ -136,7 +140,7 @@
   <!--主体结束-->
 </div>
 
-<!-- jQuery (Bootstrap的JavaScript插件必需) -->
+<!-- jQuery必须最先引入 -->
 <script src="/assets/js/jquery-3.4.1.min.js"></script>
 <!-- Bootstrap js文件 -->
 <script src="/assets/js/bootstrap.bundle.min.js"></script>

@@ -38,6 +38,21 @@ public class OrderController {
         return orderService.getOrders();
     }
 
+    @GetMapping("/api/suggestions")
+    @ResponseBody
+    public List<String> getUsernameSuggestions(@RequestParam String query) {
+        List<Order> allOrders = orderService.getOrders();
+        Set<String> suggestions = new HashSet<>();
+        
+        for (Order order : allOrders) {
+            if (order.getUserId().toLowerCase().contains(query.toLowerCase())) {
+                suggestions.add(order.getUserId());
+            }
+        }
+        
+        return new ArrayList<>(suggestions);
+    }
+
     @GetMapping("/api/param/getOrdersByUserID")
     public List<Order> getOrdersByUserID(@RequestParam String userID){
         return orderService.getOrdersByUserID(userID);

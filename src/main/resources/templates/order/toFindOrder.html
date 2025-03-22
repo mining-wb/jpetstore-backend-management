@@ -7,12 +7,15 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <!-- 告诉浏览器对屏幕宽度做出响应 -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>订单</title>
+  <title>订单搜索</title>
   <!-- 主要样式表开始 -->
   <link href="/assets/css/main.css" rel="stylesheet">
   <link href="/css/toFindOrder.css" rel="stylesheet">
+  <link href="/css/orderSuggestion.css" rel="stylesheet">
   <!-- favicon图标 -->
   <link type="image/png" rel="shortcut icon" href="/assets/images/favicon.png">
+  <!-- 引入jQuery -->
+  <script src="/assets/js/jquery-3.4.1.min.js"></script>
 </head>
 <!-- Head 结束 -->
 
@@ -26,14 +29,15 @@
   <!--主体开始-->
   <div class="search-container">
     <form action="/order/find" method="post" class="search-form">
-      <input type="text" name="keyword" placeholder="请输入用户名" class="search-input">
+      <input type="text" name="keyword" id="searchInput" placeholder="请输入用户名" class="search-input" autocomplete="off">
+      <div id="suggestions" class="suggestions"></div>
       <button type="submit" class="search-button">搜索</button>
     </form>
   </div>
   <!--主体结束-->
 </div>
 
-<!-- jQuery (Bootstrap的JavaScript插件必需) -->
+<!-- jQuery -->
 <script src="/assets/js/jquery-3.4.1.min.js"></script>
 <!-- Bootstrap js文件 -->
 <script src="/assets/js/bootstrap.bundle.min.js"></script>
@@ -43,6 +47,8 @@
 <script src="/assets/js/jquery.mixitup.min.js"></script>
 <!-- 站点主js文件 -->
 <script src="/assets/js/main.js"></script>
+
+<script src="/javascript/orderSuggestion.js"></script>
 
 </body>
 
