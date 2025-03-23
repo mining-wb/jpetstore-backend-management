@@ -87,7 +87,18 @@
   <!-- /#导航部分结束 -->
 
   <div id="Content">
-
+    <a th:if="${product==null}" href="/catalog/product"
+       style="    background-color: green;
+        border: 1px solid grey;
+        color: white;
+        border-radius: 4px;
+        padding: 8px 16px;
+        text-decoration: none;
+        display: inline-block;
+        font-size: 14px;
+        margin: 4px 2px;
+        cursor: pointer;
+        transition: background-color 0.3s;">返回</a>
     <div id="BackLink">
       <a th:if="${product!=null}" th:href="@{'/catalog/product?productId=' + ${product.productId}}" style="    background-color: green;
         border: 1px solid grey;

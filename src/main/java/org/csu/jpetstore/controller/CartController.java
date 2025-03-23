@@ -269,6 +269,7 @@ public class CartController {
                          @RequestParam String attribute3,
                          @RequestParam String attribute4,
                          @RequestParam String attribute5,
+                         @RequestParam int quantity,
                          Model model) {
         Item item = new Item();
         item.setItemId(itemId);
@@ -282,7 +283,7 @@ public class CartController {
         item.setAttribute3(attribute3);
         item.setAttribute4(attribute4);
         item.setAttribute5(attribute5);
-        catalogService.addItem(item);
+        catalogService.addItem(item,quantity);
         return "redirect:/cart/allItems";
     }
 

@@ -87,8 +87,9 @@ public class CatalogService {
 
     // 添加小类
     @Transactional
-    public void addItem(Item item) {
+    public void addItem(Item item,int quantity) {
         itemMapper.insertItem(item);
+        itemMapper.insertInventory(item.getItemId(),quantity);
     }
 
     // 更新小类

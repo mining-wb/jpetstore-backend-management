@@ -16,6 +16,8 @@ public interface ItemMapper {
 
     void insertItem(Item item);
 
+    void insertInventory(String itemId,int quantity);
+
     void updateItem(Item item);
 
     void deleteItem(String itemId);

@@ -61,26 +61,37 @@ public class CatalogController {
     @GetMapping("/item")
     public String viewItem(String itemId, HttpSession session,Model model){
         if(itemId!=null){
-            Item item = catalogService.getItem(itemId);
-            Product product = item.getProduct();
-            String img = product.getDescription().toString();
-            String[] str=img.split("\"");
-            String imgsrc = str[1];
-            System.out.println(imgsrc);
-            String[] str1=img.split(">");
-            String des = str1[1];
-            System.out.println(des);
-            model.addAttribute("imgsrc",imgsrc);
-            session.setAttribute("imgsrc",imgsrc);
-            model.addAttribute("description",des);
-            session.setAttribute("description",des);
-            model.addAttribute("item",item);
-            session.setAttribute("item",item);
-            model.addAttribute("product",product);
-            session.setAttribute("product",product);
-            return "catalog/item";
+            try {
+                Item item = catalogService.getItem(itemId);
+                if(item == null) {
+                    return "redirect:/catalog/product";
+                }
+                Product product = item.getProduct();
+                if(product == null) {
+                    return "redirect:/catalog/product";
+                }
+                String img = product.getDescription();
+                if(img != null) {
+                    String[] str = img.split("\"");
+                    String imgsrc = str.length > 1 ? str[1] : "";
+                    String[] str1 = img.split(">");
+                    String des = str1.length > 1 ? str1[1] : "";
+                    
+                    model.addAttribute("imgsrc", imgsrc);
+                    session.setAttribute("imgsrc", imgsrc);
+                    model.addAttribute("description", des);
+                    session.setAttribute("description", des);
+                }
+                model.addAttribute("item", item);
+                session.setAttribute("item", item);
+                model.addAttribute("product", product);
+                session.setAttribute("product", product);
+                return "catalog/item";
+            } catch(Exception e) {
+                return "redirect:/catalog/product";
+            }
         }
-        return "catalog/product";
+        return "redirect:/catalog/product";
     }
 
 
@@ -124,7 +135,6 @@ public class CatalogController {
 //        out.print(str);
 //        out.flush();
 //        out.close();
-//
 //    }
 //
 //    @GetMapping("/searchProduct")
