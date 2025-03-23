@@ -48,7 +48,7 @@ public class AccountController {
         return "redirect:/account/view";
     }
     @RequestMapping("/get")
-    public String add(String userid,Model model) {
+    public String get(String userid,Model model) {
         Account byId = accountService.getById(userid);
         model.addAttribute("user",byId);
         return "account/edit";

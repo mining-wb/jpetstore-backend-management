@@ -3,113 +3,65 @@
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="org.csu.jpetstore.persistence.AccountMapper">
-    <select id="getAccountByUsername" parameterType="String" resultType="Account">
-        SELECT
-            SIGNON.USERNAME,
-            ACCOUNT.EMAIL,
-            ACCOUNT.FIRSTNAME,
-            ACCOUNT.LASTNAME,
-            ACCOUNT.STATUS,
-            ACCOUNT.ADDR1 AS address1,
-            ACCOUNT.ADDR2 AS address2,
-            ACCOUNT.CITY,
-            ACCOUNT.STATE,
-            ACCOUNT.ZIP,
-            ACCOUNT.COUNTRY,
-            ACCOUNT.PHONE,
-            PROFILE.LANGPREF AS languagePreference,
-            PROFILE.FAVCATEGORY AS favouriteCategoryId,
-            PROFILE.MYLISTOPT AS listOption,
-            PROFILE.BANNEROPT AS bannerOption,
-            BANNERDATA.BANNERNAME
-        FROM ACCOUNT, PROFILE, SIGNON, BANNERDATA
-        WHERE ACCOUNT.USERID = #{username}
-          AND SIGNON.USERNAME = ACCOUNT.USERID
-          AND PROFILE.USERID = ACCOUNT.USERID
-          AND PROFILE.FAVCATEGORY = BANNERDATA.FAVCATEGORY
-    </select>
-
-    <select id="getAccountByUsernameAndPassword" resultType="Account">
-        SELECT
-            SIGNON.USERNAME,
-            ACCOUNT.EMAIL,
-            ACCOUNT.FIRSTNAME,
-            ACCOUNT.LASTNAME,
-            ACCOUNT.STATUS,
-            ACCOUNT.ADDR1 AS address1,
-            ACCOUNT.ADDR2 AS address2,
-            ACCOUNT.CITY,
-            ACCOUNT.STATE,
-            ACCOUNT.ZIP,
-            ACCOUNT.COUNTRY,
-            ACCOUNT.PHONE,
-            PROFILE.LANGPREF AS languagePreference,
-            PROFILE.FAVCATEGORY AS favouriteCategoryId,
-            PROFILE.MYLISTOPT AS listOption,
-            PROFILE.BANNEROPT AS bannerOption,
-            BANNERDATA.BANNERNAME
-        FROM ACCOUNT, PROFILE, SIGNON, BANNERDATA
-        WHERE ACCOUNT.USERID = #{param1}
-          AND SIGNON.PASSWORD = #{param2}
-          AND SIGNON.USERNAME = ACCOUNT.USERID
-          AND PROFILE.USERID = ACCOUNT.USERID
-          AND PROFILE.FAVCATEGORY = BANNERDATA.FAVCATEGORY
-    </select>
-
-    <update id="updateAccount" parameterType="Account">
-        UPDATE ACCOUNT SET
-                           EMAIL = #{email},
-                           FIRSTNAME = #{firstName},
-                           LASTNAME = #{lastName},
-                           STATUS = #{status},
-                           ADDR1 = #{address1},
-                           ADDR2 = #{address2,jdbcType=VARCHAR},
-                           CITY = #{city},
-                           STATE = #{state},
-                           ZIP = #{zip},
-                           COUNTRY = #{country},
-                           PHONE = #{phone}
-        WHERE USERID = #{username}
-    </update>
-
-    <insert id="insertAccount" parameterType="Account">
-        INSERT INTO ACCOUNT
-        (EMAIL, FIRSTNAME, LASTNAME, STATUS, ADDR1, ADDR2, CITY, STATE, ZIP, COUNTRY, PHONE, USERID)
-        VALUES
-            (#{email}, #{firstName}, #{lastName}, #{status}, #{address1},  #{address2,jdbcType=VARCHAR}, #{city}, #{state}, #{zip}, #{country}, #{phone}, #{username})
+    <insert id="insert" parameterType="org.csu.jpetstore.domain.Account">
+        INSERT INTO account (
+            userid,email, firstname, lastname, status, addr1, addr2, city, state, zip, country, phone, favcategory
+        ) VALUES (
+         #{userid},#{email}, #{firstname}, #{lastname}, #{status}, #{addr1}, #{addr2}, #{city}, #{state}, #{zip}, #{country}, #{phone}, #{favcategory}
+        )
     </insert>
 
-    <update id="updateProfile" parameterType="Account">
-        <bind name="listOptionValue" value="_parameter.isListOption() ? 1 : 0" />
-        <bind name="bannerOptionValue" value="_parameter.isBannerOption() ? 1 : 0" />
+    <!-- 删除操作 -->
+    <delete id="delete" parameterType="java.lang.String">
+        DELETE FROM account
+        WHERE userid = #{userid}
+    </delete>
 
-        UPDATE PROFILE SET
-        LANGPREF = #{languagePreference},
-        FAVCATEGORY = #{favouriteCategoryId},
-        MYLISTOPT = #{listOptionValue},
-        BANNEROPT = #{bannerOptionValue}
-        WHERE USERID = #{username}
+    <!-- 更新操作 -->
+    <update id="update" parameterType="org.csu.jpetstore.domain.Account">
+        UPDATE account
+        SET
+            userid = #{userid},
+            email = #{email},
+            firstname = #{firstname},
+            lastname = #{lastname},
+            status = #{status},
+            addr1 = #{addr1},
+            addr2 = #{addr2},
+            city = #{city},
+            state = #{state},
+            zip = #{zip},
+            country = #{country},
+            phone = #{phone},
+            favcategory = #{favcategory}
+        WHERE userid = #{userid}
     </update>
 
-    <insert id="insertProfile" parameterType="Account">
-        <bind name="listOptionValue" value="_parameter.isListOption() ? 1 : 0" />
-        <bind name="bannerOptionValue" value="_parameter.isBannerOption() ? 1 : 0" />
-
-        INSERT INTO PROFILE (LANGPREF, FAVCATEGORY, MYLISTOPT, BANNEROPT, USERID)
-        VALUES (#{languagePreference}, #{favouriteCategoryId}, #{listOptionValue}, #{bannerOptionValue}, #{username})
-    </insert>
-
-    <update id="updateSignon" parameterType="Account">
-        UPDATE SIGNON SET PASSWORD = #{password}
-        WHERE USERNAME = #{username}
-    </update>
-
-    <insert id="insertSignon" parameterType="Account">
-        INSERT INTO SIGNON (PASSWORD,USERNAME)
-        VALUES (#{password}, #{username})
-    </insert>
-
-    <select id="query" resultType="org.csu.jpetstore.domain.Account">
-        SELECT * FROM ACCOUNT
+    <!-- 查询操作 -->
+    <select id="query" parameterType="org.csu.jpetstore.domain.Account" resultType="org.csu.jpetstore.domain.Account">
+        SELECT * FROM account
+        WHERE 1=1
+        <if test="email != null and email != ''">
+            AND email = #{email}
+        </if>
+        <if test="firstname != null and firstname != ''">
+            AND firstname = #{firstname}
+        </if>
+        <if test="lastname != null and lastname != ''">
+            AND lastname = #{lastname}
+        </if>
+        <if test="userid != null and userid != ''">
+            AND userid = #{userid}
+        </if>
+        <if test="favcategory != null and favcategory != ''">
+            AND favcategory = #{favcategory}
+        </if>
     </select>
+
+    <!-- 根据 ID 查询操作 -->
+    <select id="getById" parameterType="java.lang.String" resultType="org.csu.jpetstore.domain.Account">
+        SELECT * FROM account
+        WHERE userid = #{userid}
+    </select>
+
 </mapper>

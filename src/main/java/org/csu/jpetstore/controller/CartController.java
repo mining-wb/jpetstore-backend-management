@@ -59,10 +59,16 @@ public class CartController {
             if (category.getName().toLowerCase().contains(query.toLowerCase())) {
                 suggestions.add(category.getName());
             }
+            if (category.getCategoryId().toLowerCase().contains(query.toLowerCase())) {
+                suggestions.add(category.getCategoryId());
+            }
         }
         for (Product product : products) {
             if (product.getName().toLowerCase().contains(query.toLowerCase())) {
                 suggestions.add(product.getName());
+            }
+            if (product.getProductId().toLowerCase().contains(query.toLowerCase())) {
+                suggestions.add(product.getProductId());
             }
         }
         for (Item item : items) {
@@ -89,20 +95,28 @@ public class CartController {
         List<Item> items = getItemList();
 
         //关键词为总类名
-        for(int i =0;i < categories.size();i++){
-            String str = categories.get(i).getCategoryId();
-            if(Objects.equals(str.toLowerCase(), keyword.toLowerCase())) return "redirect:/catalog/category?categoryId="+str;
+        for (Category category : categories) {
+            String str1 = category.getCategoryId();
+            String str2 = category.getName();
+            boolean condition1 = Objects.equals(str1.toLowerCase(), keyword.toLowerCase());
+            boolean condition2 = Objects.equals(str2.toLowerCase(), keyword.toLowerCase());
+            if (condition1 || condition2)
+                return "redirect:/catalog/category?categoryId=" + str1;
         }
 
         // 关键词为大类名
-        for (int i = 0; i < products.size(); i++) {
-            String str = products.get(i).getProductId();
-            if (Objects.equals(str.toLowerCase(), keyword.toLowerCase())) return "redirect:/catalog/product?productId=" + str;
+        for (Product product : products) {
+            String str1 = product.getProductId();
+            String str2 = product.getName();
+            boolean condition1 = Objects.equals(str1.toLowerCase(), keyword.toLowerCase());
+            boolean condition2 = Objects.equals(str2.toLowerCase(), keyword.toLowerCase());
+            if (condition1 || condition2)
+                return "redirect:/catalog/product?productId=" + str1;
         }
 
         // 关键词为小类名
-        for (int i = 0; i < items.size(); i++) {
-            String str = items.get(i).getItemId();
+        for (Item item : items) {
+            String str = item.getItemId();
             if (Objects.equals(str.toLowerCase(), keyword.toLowerCase())) return "redirect:/catalog/item?itemId=" + str;
         }
 
