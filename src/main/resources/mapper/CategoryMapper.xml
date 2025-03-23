@@ -28,4 +28,32 @@
         FROM CATEGORY
         WHERE CATID=categoryId
     </select>
+
+    <!-- 添加总类 -->
+    <insert id="insertCategory" parameterType="Category">
+        INSERT INTO CATEGORY (CATID, NAME, DESCN, PRICE)
+        VALUES (#{categoryId}, #{name}, #{description}, #{price})
+    </insert>
+
+    <!-- 更新总类 -->
+    <update id="updateCategory" parameterType="Category">
+        UPDATE CATEGORY
+        SET NAME = #{name},
+            DESCN = #{description},
+            PRICE = #{price}
+        WHERE CATID = #{categoryId}
+    </update>
+
+    <!-- 删除总类 -->
+    <delete id="deleteCategory" parameterType="string">
+        DELETE FROM ITEM WHERE PRODUCTID IN (SELECT PRODUCTID FROM PRODUCT WHERE CATEGORY = #{categoryId})
+    </delete>
+
+    <delete id="deleteProductByCategory" parameterType="string">
+        DELETE FROM PRODUCT WHERE CATEGORY = #{categoryId}
+    </delete>
+
+    <delete id="deleteCategoryById" parameterType="string">
+        DELETE FROM CATEGORY WHERE CATID = #{categoryId}
+    </delete>
 </mapper>

@@ -73,9 +73,9 @@
                                                  data-bs-toggle="dropdown" aria-haspopup="true"
                                                  aria-expanded="false">商品</a>
                   <div class="dropdown-menu" aria-labelledby="navbarDropdown2">
-                    <a class="dropdown-item" href="/cart/view">总类</a>
-                    <a class="dropdown-item" href="/cart/allProducts">大类</a>
-                    <a class="dropdown-item" href="/cart/allItems">小类</a>
+                    <a class="dropdown-item" href="/cart/view">总类管理</a>
+                    <a class="dropdown-item" href="/cart/allProducts">大类管理</a>
+                    <a class="dropdown-item" href="/cart/allItems">小类管理</a>
                   </div>
                 </li>
                 <li class="nav-item"><a class="nav-link" href="/main/view">首页</a></li>
@@ -114,10 +114,11 @@
             <th>命名</th>
             <th>详情</th>
             <th>价格</th>
+            <th>操作</th>
           </tr>
 
           <tr th:if="${session.categories == null || session.categories.isEmpty()}">
-            <td colspan="5" class="empty-cart">Your Category is empty.</td>
+            <td colspan="5" class="empty-cart">Your Categories is empty.</td>
           </tr>
 
           <tr th:each="category : ${session.categories}" th:id="'orderCol_' + ${category.categoryId}">
@@ -125,11 +126,75 @@
             <td th:text="${category.name}"></td>
             <td th:utext="${category.description}"></td>
             <td class="price" th:text="${category.price}"></td>
+            <td>
+              <a th:href="'/cart/category/toEdit?categoryId=' + ${category.categoryId}"
+                 style="
+                    background-color: #2196F3;
+                    border: none;
+                    color: white;
+                    padding: 6px 12px;
+                    text-align: center;
+                    text-decoration: none;
+                    display: inline-block;
+                    font-size: 14px;
+                    margin: 2px;
+                    cursor: pointer;
+                    border-radius: 4px;
+                    transition: background-color 0.3s;"
+                 th:id="'editButton' + ${category.categoryId}">
+                编辑
+              </a>
+              <a th:href="'/cart/category/delete?categoryId=' + ${category.categoryId}"
+                 style="
+                    background-color: #f44336;
+                    border: none;
+                    color: white;
+                    padding: 6px 12px;
+                    text-align: center;
+                    text-decoration: none;
+                    display: inline-block;
+                    font-size: 14px;
+                    margin: 2px;
+                    cursor: pointer;
+                    border-radius: 4px;
+                    transition: background-color 0.3s;"
+                 th:id="'deleteButton' + ${category.categoryId}"
+                 onclick="return confirm('确定要删除这个总类吗？');">
+                删除
+              </a>
+            </td>
           </tr>
 
           <tr class="action-buttons">
-            <td colspan="4">
-              <a th:if="${session.categories != null && !session.categories.isEmpty()}" th:href="${'/cart/input?msg='+''}">查询</a>
+            <td colspan="6">
+              <a href="/cart/category/toAdd" 
+                 style="
+                    background-color: #4CAF50;
+                    border: none;
+                    color: white;
+                    padding: 8px 16px;
+                    text-align: center;
+                    text-decoration: none;
+                    display: inline-block;
+                    font-size: 14px;
+                    margin: 4px 2px;
+                    cursor: pointer;
+                    border-radius: 4px;
+                    transition: background-color 0.3s;">添加总类</a>
+              <a href="/cart/input?msg=''" 
+                 style="
+                    background-color: #4CAF50;
+                    border: none;
+                    color: white;
+                    padding: 8px 16px;
+                    text-align: center;
+                    text-decoration: none;
+                    display: inline-block;
+                    font-size: 14px;
+                    margin: 4px 2px;
+                    cursor: pointer;
+                    border-radius: 4px;
+                    transition: background-color 0.3s;">查询</a>
             </td>
           </tr>
         </table>

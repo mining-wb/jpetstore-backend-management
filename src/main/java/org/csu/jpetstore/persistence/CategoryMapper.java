@@ -13,4 +13,19 @@ public interface CategoryMapper {
     Category getCategory(String categoryId);
 
     Category findCategoryList(String categoryId);
+
+    // 添加总类
+    void insertCategory(Category category);
+
+    // 更新总类
+    void updateCategory(Category category);
+
+    // 删除总类相关的小类
+    void deleteCategory(String categoryId);
+
+    // 删除总类相关的大类
+    void deleteProductByCategory(String categoryId);
+
+    // 删除总类本身
+    void deleteCategoryById(String categoryId);
 }

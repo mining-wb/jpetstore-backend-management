@@ -9,6 +9,7 @@ import org.csu.jpetstore.persistence.ProductMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import java.util.List;
@@ -43,6 +44,63 @@ public class CatalogService {
 
     public Item getItem(String itemId) {
         return itemMapper.getItem(itemId);
+    }
+
+    // 添加总类
+    @Transactional
+    public void addCategory(Category category) {
+        categoryMapper.insertCategory(category);
+    }
+
+    // 更新总类
+    @Transactional
+    public void updateCategory(Category category) {
+        categoryMapper.updateCategory(category);
+    }
+
+    // 删除总类
+    @Transactional
+    public void deleteCategory(String categoryId) {
+        categoryMapper.deleteCategory(categoryId);
+        categoryMapper.deleteProductByCategory(categoryId);
+        categoryMapper.deleteCategoryById(categoryId);
+    }
+
+    // 添加大类
+    @Transactional
+    public void addProduct(Product product) {
+        productMapper.insertProduct(product);
+    }
+
+    // 更新大类
+    @Transactional
+    public void updateProduct(Product product) {
+        productMapper.updateProduct(product);
+    }
+
+    // 删除大类
+    @Transactional
+    public void deleteProduct(String productId) {
+        productMapper.deleteItemByProduct(productId);
+        productMapper.deleteProduct(productId);
+    }
+
+    // 添加小类
+    @Transactional
+    public void addItem(Item item) {
+        itemMapper.insertItem(item);
+    }
+
+    // 更新小类
+    @Transactional
+    public void updateItem(Item item) {
+        itemMapper.updateItem(item);
+    }
+
+    // 删除小类
+    @Transactional
+    public void deleteItem(String itemId) {
+        itemMapper.deleteItem(itemId);
     }
 }
 

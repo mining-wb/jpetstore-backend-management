@@ -22,4 +22,25 @@
         FROM PRODUCT
         WHERE CATEGORY = #{value}
     </select>
+
+    <insert id="insertProduct" parameterType="Product">
+        INSERT INTO PRODUCT (PRODUCTID, NAME, DESCN, CATEGORY)
+        VALUES (#{productId}, #{name}, #{description}, #{categoryId})
+    </insert>
+
+    <update id="updateProduct" parameterType="Product">
+        UPDATE PRODUCT
+        SET NAME = #{name},
+            DESCN = #{description},
+            CATEGORY = #{categoryId}
+        WHERE PRODUCTID = #{productId}
+    </update>
+
+    <delete id="deleteItemByProduct" parameterType="string">
+        DELETE FROM ITEM WHERE PRODUCTID = #{productId}
+    </delete>
+
+    <delete id="deleteProduct" parameterType="string">
+        DELETE FROM PRODUCT WHERE PRODUCTID = #{productId}
+    </delete>
 </mapper>
